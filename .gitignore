@@ -1,0 +1,27 @@
+
+# Compiled executable files
+*.exe
+
+# Object and compiled files
+*.o
+*.obj
+*.dll
+*.a
+
+# Temporary files
+*.tmp
+*.log
+
+# Build folders
+build/
+bin/
+
+# VS Code local workspace settings
+.vscode/
+
+# Windows and macOS files
+Thumbs.db
+.DS_Store
+
+# Backup data
+backend/data-backup/

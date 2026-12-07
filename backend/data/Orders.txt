@@ -1,0 +1,26 @@
+ORDER
+1001|Demo Customer 1|Completed|5
+ITEM|1|Zinger Burger|1|600
+ITEM|2|Pizza|1|1500
+ITEM|4|Masala Fries|1|300
+ITEM|5|Cold Drink|1|150
+ITEM|6|Sandwich|1|250
+END
+ORDER
+1002|Demo Customer 2|Completed|5
+ITEM|1|Zinger Burger|2|600
+ITEM|2|Pizza|1|1500
+ITEM|4|Masala Fries|1|300
+ITEM|5|Cold Drink|2|150
+ITEM|6|Sandwich|1|250
+END
+ORDER
+1003|Demo Customer 3|Pending|2
+ITEM|1|Zinger Burger|1|600
+ITEM|5|Cold Drink|1|150
+END
+ORDER
+1004|Demo Customer 4|Pending|2
+ITEM|2|Pizza|1|1500
+ITEM|5|Cold Drink|2|150
+END

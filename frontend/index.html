@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodPoint | Restaurant Management</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🍽</div>
+                <div>
+                    <h2>FoodPoint</h2>
+                    <span>Restaurant Manager</span>
+                </div>
+            </div>
+
+            <div class="menu-heading">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="nav-link">
+                    <span class="nav-icon">🍔</span>
+                    <span>Menu Management</span>
+                </a>
+
+                <a href="order.html" class="nav-link">
+                    <span class="nav-icon">🛒</span>
+                    <span>New Order</span>
+                </a>
+
+                <a href="all-orders.html" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span>All Orders</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <h4>Administrator</h4>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your restaurant overview.</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="today-date">
+                        <span>📅</span>
+                        <span>Restaurant Overview</span>
+                    </div>
+
+                    <div class="profile">
+                        <div class="profile-avatar">A</div>
+                        <div>
+                            <h4>Admin</h4>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS CARDS -->
+            <section class="stats-section">
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Total Menu Items</p>
+                        <h2 id="dashboard-total-food-items">0</h2>
+                        <span class="stat-note">Available food items</span>
+                    </div>
+
+                    <div class="stat-icon green-icon">🍔</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Total Orders</p>
+                        <h2 id="dashboard-total-orders">0</h2>
+                        <span class="stat-note" id="dashboard-order-summary">All placed orders</span>
+                    </div>
+
+                    <div class="stat-icon blue-icon">🛒</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Pending Orders</p>
+                        <h2 id="dashboard-pending-orders">0</h2>
+                        <span class="stat-note">Orders awaiting preparation</span>
+                    </div>
+
+                    <div class="stat-icon orange-icon">📦</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Completed Orders</p>
+                        <h2 id="dashboard-completed-orders">0</h2>
+                        <span class="stat-note" id="dashboard-preparing-summary">Preparing: 0</span>
+                    </div>
+
+                    <div class="stat-icon purple-icon">💰</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHART AND RECENT ORDERS -->
+            <section class="dashboard-bottom">
+
+                <!-- WEEKLY SALES -->
+                <div class="content-card sales-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Weekly Sales</h3>
+                            <p>Restaurant sales overview</p>
+                        </div>
+
+                        <span class="card-badge">This Week</span>
+                    </div>
+
+
+                    <div class="sales-summary">
+                        <h2>Not available yet</h2>
+                        <span>Sales reporting API is not part of the current backend.</span>
+                    </div>
+
+
+                    <div class="chart" hidden>
+
+                        <div class="chart-row">
+                            <span class="chart-value">5000</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 65%;"></div>
+                            </div>
+                            <span class="chart-day">Mon</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">7500</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 90%;"></div>
+                            </div>
+                            <span class="chart-day">Tue</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">3500</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 45%;"></div>
+                            </div>
+                            <span class="chart-day">Wed</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">6000</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 75%;"></div>
+                            </div>
+                            <span class="chart-day">Thu</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">4000</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 55%;"></div>
+                            </div>
+                            <span class="chart-day">Fri</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">8500</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 100%;"></div>
+                            </div>
+                            <span class="chart-day">Sat</span>
+                        </div>
+
+                        <div class="chart-row">
+                            <span class="chart-value">5500</span>
+                            <div class="bar-area">
+                                <div class="bar" style="height: 70%;"></div>
+                            </div>
+                            <span class="chart-day">Sun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ORDERS -->
+                <div class="content-card orders-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Orders</h3>
+                            <p>Latest restaurant orders</p>
+                        </div>
+
+                        <a href="#all-orders" class="view-all">View All</a>
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashboard-recent-orders">
+                                <tr>
+                                    <td colspan="4">Loading recent orders...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>© 2026 FoodPoint - Restaurant Management System</p>
+            </footer>
+
+        </main>
+
+    </div>
+    
+<script src="js/app.js"></script>
+
+</body>
+</html>

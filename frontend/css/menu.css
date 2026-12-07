@@ -1,0 +1,515 @@
+
+/* =====================================
+   1. MENU SUMMARY
+===================================== */
+
+.menu-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #E8EEE9;
+
+    margin-bottom: 22px;
+}
+
+.summary-text h2 {
+    font-size: 18px;
+    color: #18372D;
+}
+
+.summary-text p {
+    font-size: 11px;
+    color: #849189;
+    margin-top: 5px;
+}
+
+.add-food-btn {
+    background-color: #18372D;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-food-btn:hover {
+    background-color: #315C49;
+}
+
+.add-food-btn span {
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+
+/* =====================================
+   2. SEARCH AND CATEGORY TOOLBAR
+===================================== */
+
+.menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    border: 1px solid #E3EAE4;
+    border-radius: 8px;
+
+    padding: 0 13px;
+    height: 43px;
+
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.search-box span {
+    font-size: 15px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+
+    width: 100%;
+
+    font-family: inherit;
+    font-size: 11px;
+    color: #26382F;
+}
+
+.search-box input::placeholder {
+    color: #A2ADA5;
+}
+
+.search-box:focus-within {
+    border-color: #4A8766;
+}
+
+.category-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    border: 1px solid #E3EAE4;
+    background: white;
+    color: #64756B;
+
+    padding: 9px 13px;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 10px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover {
+    border-color: #315C49;
+    color: #18372D;
+}
+
+.category-btn.active {
+    background-color: #18372D;
+    border-color: #18372D;
+    color: white;
+}
+
+
+/* =====================================
+   3. FOOD CARDS GRID
+===================================== */
+
+.food-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.food-card {
+    background: white;
+    border: 1px solid #E8EEE9;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(24, 55, 45, 0.04);
+
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(24, 55, 45, 0.10);
+}
+
+
+/* =====================================
+   4. FOOD IMAGE
+===================================== */
+
+.food-image {
+    position: relative;
+    width: 100%;
+    height: 175px;
+
+    background-color: #E9F0EB;
+    overflow: hidden;
+}
+
+.food-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s;
+}
+
+.food-card:hover .food-image img {
+    transform: scale(1.05);
+}
+
+.food-category {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #315C49;
+
+    padding: 6px 11px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   5. FOOD DETAILS
+===================================== */
+
+.food-details {
+    padding: 17px;
+}
+
+.food-details h3 {
+    color: #18372D;
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.food-details p {
+    color: #8B9890;
+    font-size: 10px;
+
+    line-height: 1.7;
+    min-height: 34px;
+}
+
+.food-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 16px;
+    padding-top: 13px;
+
+    border-top: 1px solid #EDF1ED;
+}
+
+.food-price {
+    font-size: 17px;
+    font-weight: 600;
+    color: #18372D;
+}
+
+.food-price span {
+    font-size: 10px;
+    color: #829087;
+    font-weight: 400;
+}
+
+.food-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.food-actions button {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    font-size: 13px;
+}
+
+.edit-btn {
+    background-color: #E8F0FA;
+}
+
+.edit-btn:hover {
+    background-color: #D3E4F8;
+}
+
+.delete-btn {
+    background-color: #FCEAEA;
+}
+
+.delete-btn:hover {
+    background-color: #F7D5D5;
+}
+
+
+/* =====================================
+   6. ADD FOOD MODAL
+===================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(10, 30, 22, 0.55);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.food-modal {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 25px;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    color: #18372D;
+    font-size: 19px;
+}
+
+.modal-header p {
+    color: #849189;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.close-modal {
+    border: none;
+    background: none;
+
+    font-size: 25px;
+    color: #849189;
+
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 11px;
+    font-weight: 500;
+    color: #52645A;
+
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #DDE6DF;
+    border-radius: 7px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    color: #26382F;
+    background: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #4A8766;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.modal-actions button {
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #EDF1ED;
+    color: #52645A;
+}
+
+.save-btn {
+    background: #18372D;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #315C49;
+}
+
+
+/* =====================================
+   7. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1200px) {
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .food-image {
+        height: 145px;
+    }
+
+    .menu-summary {
+        padding: 16px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-image {
+        height: 200px;
+    }
+
+    .menu-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .add-food-btn {
+        width: 100%;
+    }
+
+    .category-filters {
+        width: 100%;
+    }
+
+    .category-btn {
+        flex: 1;
+    }
+
+    .food-modal {
+        padding: 18px;
+    }
+
+}

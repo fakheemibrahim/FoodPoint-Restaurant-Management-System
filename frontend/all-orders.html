@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodPoint | All Orders</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Orders CSS -->
+    <link rel="stylesheet" href="css/all-orders.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🍽</div>
+
+                <div>
+                    <h2>FoodPoint</h2>
+                    <span>Restaurant Manager</span>
+                </div>
+            </div>
+
+            <div class="menu-heading">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="nav-link">
+                    <span class="nav-icon">🍔</span>
+                    <span>Menu Management</span>
+                </a>
+
+                <a href="order.html" class="nav-link">
+                    <span class="nav-icon">🛒</span>
+                    <span>New Order</span>
+                </a>
+
+                <a href="all-orders.html" class="nav-link active">
+                    <span class="nav-icon">📋</span>
+                    <span>All Orders</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <h4>Administrator</h4>
+                    <span>Admin Panel</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+                    <h1>All Orders</h1>
+                    <p>View and manage all restaurant orders.</p>
+                </div>
+
+                <div class="header-right">
+
+                    <div class="today-date">
+                        <span>📋</span>
+                        <span>Order History</span>
+                    </div>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">A</div>
+
+                        <div>
+                            <h4>Admin</h4>
+                            <span>Administrator</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ORDER STATISTICS -->
+            <section class="order-stats">
+
+                <div class="order-stat-card">
+
+                    <div>
+                        <p>Total Orders</p>
+                        <!-- Total Orders -->
+
+                        <h2 id="all-total-orders">0</h2>
+
+                        <span>All placed orders</span>
+                    </div>
+
+                    <div class="order-stat-icon green-stat">📋</div>
+
+                </div>
+
+
+                <div class="order-stat-card">
+
+                    <div>
+                        <p>Completed Orders</p>
+
+                        <h2 id="all-completed-orders">0</h2>
+
+                        <span>Successfully completed</span>
+                    </div>
+
+                    <div class="order-stat-icon blue-stat">✓</div>
+
+                </div>
+
+
+                <div class="order-stat-card">
+
+                    <div>
+                        <p>Pending Orders</p>
+                        <h2 id="all-pending-orders">0</h2>
+                        <span>Waiting for completion</span>
+                    </div>
+
+                    <div class="order-stat-icon orange-stat">⏳</div>
+
+                </div>
+
+
+                <div class="order-stat-card">
+
+                    <div>
+                        <p>Completed Subtotal</p>
+                        <h2 id="all-completed-revenue">Rs. 0</h2>
+                        <span>Completed order sales</span>
+                    </div>
+
+                    <div class="order-stat-icon purple-stat">💰</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDERS SECTION -->
+            <section class="orders-section">
+
+                <!-- SECTION HEADER -->
+                <div class="orders-heading">
+
+                    <div>
+                        <h2>Order History</h2>
+                        <p>All customer orders are listed below.</p>
+                    </div>
+
+                    <a href="order.html" class="new-order-btn">
+                        + Create New Order
+                    </a>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="orders-toolbar">
+
+                    <div class="orders-search">
+
+                        <span>🔍</span>
+
+                        <input type="search" id="orders-search" placeholder="Search order ID or customer..."
+                            aria-label="Search orders">
+
+                    </div>
+
+
+                    <select class="status-filter" id="orders-status-filter" aria-label="Filter orders by status">
+
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="completed">Completed</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ORDERS TABLE -->
+                <div class="orders-table-container">
+
+                    <table class="orders-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="all-orders-table-body">
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- TABLE FOOTER -->
+                <div class="table-footer">
+
+                    <p>Showing 7 sample orders</p>
+
+                    <div class="pagination">
+
+                        <button type="button" disabled>Previous</button>
+
+                        <button type="button" class="page-active">1</button>
+
+                        <button type="button" disabled>Next</button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p id="orders-showing-count">Loading orders...</p>
+                <p>© 2026 FoodPoint - Restaurant Management System</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

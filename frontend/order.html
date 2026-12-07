@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodPoint | New Order</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Order CSS -->
+    <link rel="stylesheet" href="css/order.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🍽</div>
+
+                <div>
+                    <h2>FoodPoint</h2>
+                    <span>Restaurant Manager</span>
+                </div>
+            </div>
+
+            <div class="menu-heading">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="nav-link">
+                    <span class="nav-icon">🍔</span>
+                    <span>Menu Management</span>
+                </a>
+
+                <a href="order.html" class="nav-link active">
+                    <span class="nav-icon">🛒</span>
+                    <span>New Order</span>
+                </a>
+
+                <a href="all-orders.html" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span>All Orders</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <h4>Administrator</h4>
+                    <span>Admin Panel</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+                    <h1>New Order</h1>
+                    <p>Create a new customer order and generate its bill.</p>
+                </div>
+
+                <div class="header-right">
+
+                    <div class="today-date">
+                        <span>🛒</span>
+                        <span>Order Management</span>
+                    </div>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">A</div>
+
+                        <div>
+                            <h4>Admin</h4>
+                            <span>Administrator</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CUSTOMER INFORMATION -->
+            <section class="customer-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Customer Information</h2>
+                        <p>Enter customer details to start an order.</p>
+                    </div>
+
+                    <span class="section-icon">👤</span>
+                </div>
+
+                <div class="customer-input">
+
+                    <label for="customerName">Customer Name</label>
+
+                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDER WORKSPACE -->
+            <section class="order-workspace">
+
+
+                <!-- LEFT: FOOD MENU -->
+                <div class="order-menu-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Select Food Items</h2>
+                            <p>Choose food items and enter their quantities.</p>
+                        </div>
+
+                        <span class="section-icon">🍔</span>
+
+                    </div>
+
+
+                    <!-- FOOD CATEGORY -->
+                    <div class="order-categories">
+
+                        <button class="order-category active" data-category="all" type="button">
+                            All Items
+                        </button>
+
+                        <button class="order-category" data-category="burger" type="button">
+                            Burgers
+                        </button>
+
+                        <button class="order-category" data-category="pizza" type="button">
+                            Pizza
+                        </button>
+
+                        <button class="order-category" data-category="snacks" type="button">
+                            Snacks
+                        </button>
+
+                        <button class="order-category" data-category="drinks" type="button">
+                            Drinks
+                        </button>
+
+                    </div>
+
+
+                    <!-- FOOD GRID -->
+                    <div class="order-food-grid" id="order-food-grid">
+                        <p>Loading food menu...</p>
+                    </div>
+
+
+                    <!-- RIGHT: ORDER SUMMARY -->
+                    <aside class="order-summary">
+
+                        <div class="summary-heading">
+
+                            <div>
+                                <h2>Order Summary</h2>
+                                <p>Current order details</p>
+                            </div>
+
+                            <span>🧾</span>
+
+                        </div>
+
+
+                        <!-- SELECTED ITEMS -->
+                        <div class="selected-items" id="selected-items">
+
+                            <div class="empty-order">
+
+                                <span>🛒</span>
+
+                                <h3>No Items Selected</h3>
+
+                                <p>Select food items to create an order.</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BILL CALCULATION -->
+
+                        <div class="bill-calculation">
+
+                            <div class="bill-row">
+                                <span>Subtotal</span>
+                                <strong id="order-subtotal">Rs. 0</strong>
+                            </div>
+
+                            <div class="bill-row">
+                                <span>Discount (10%)</span>
+                                <strong id="order-discount">Rs. 0</strong>
+                            </div>
+
+                            <div class="bill-row">
+                                <span>GST (5%)</span>
+                                <strong id="order-gst">Rs. 0</strong>
+                            </div>
+
+                            <div class="bill-divider"></div>
+
+                            <div class="bill-total">
+                                <span>Grand Total</span>
+                                <strong id="order-total">Rs. 0</strong>
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- COMPLETE ORDER -->
+                        <button class="complete-order-btn" id="create-order-btn" type="button">
+
+                            Place Order
+
+                            <span>→</span>
+
+                        </button>
+
+                        <p class="summary-note">
+                            Order will be saved as Pending.
+                            The bill will be generated when the order is Completed.
+                        </p>
+
+                    </aside>
+
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>© 2026 FoodPoint - Restaurant Management System</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
