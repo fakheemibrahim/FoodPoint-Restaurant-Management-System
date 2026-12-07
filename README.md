@@ -1,6 +1,6 @@
 # FoodPoint – Restaurant Management System
 
-A Restaurant Management System developed as a 3rd Semester Object-Oriented Programming (OOP) Theory Final Project.
+A Restaurant Management System developed as a 3rd Semester Object-Oriented Programming (OOP) Final Project.
 
 ## Project Overview
 
