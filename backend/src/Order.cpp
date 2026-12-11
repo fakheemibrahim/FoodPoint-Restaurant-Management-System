@@ -2,6 +2,42 @@
 #include <iostream>
 using namespace std;
 
+const string Order::ALLOWED_STATUSES[3] = {
+    "Pending",
+    "Preparing",
+    "Completed"
+};
+
+bool Order::isAllowedStatus(const string& status)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        if (status == ALLOWED_STATUSES[i])
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+int Order::getAllowedStatuses(string statuses[], int maxCount)
+{
+    if (maxCount <= 0)
+    {
+        return 0;
+    }
+
+    int count = maxCount < 3 ? maxCount : 3;
+
+    for (int i = 0; i < count; i++)
+    {
+        statuses[i] = ALLOWED_STATUSES[i];
+    }
+
+    return count;
+}
+
 Order::Order()
 {
     orderId = 0;
@@ -26,12 +62,14 @@ bool Order::addOrderItem(const OrderItem& item)
         return false;
     }
 
+    // Authoritative business rule: each food quantity must be 1 to 99.
     if (item.getFoodId() <= 0 ||
         item.getFoodName() == "" ||
-        item.getQuantity() <= 0 ||
+        item.getQuantity() < 1 ||
+        item.getQuantity() > 99 ||
         item.getUnitPrice() <= 0)
     {
-        cout << "Invalid order item details!" << endl;
+        cout << "Invalid order item details! Quantity must be between 1 and 99." << endl;
         return false;
     }
 
@@ -68,9 +106,7 @@ void Order::displayOrder() const
 
 bool Order::updateOrderStatus(string status)
 {
-    if (status == "Pending" ||
-        status == "Preparing" ||
-        status == "Completed")
+    if (isAllowedStatus(status))
     {
         orderStatus = status;
         return true;
