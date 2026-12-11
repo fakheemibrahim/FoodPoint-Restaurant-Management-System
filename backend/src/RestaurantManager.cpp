@@ -29,6 +29,23 @@ int RestaurantManager::searchFood(int id) const
     return menuManager.searchFood(id);
 }
 
+int RestaurantManager::getNextFoodId() const
+{
+    int highestId = 0;
+
+    for (int i = 0; i < menuManager.getTotalFoodItems(); i++)
+    {
+        FoodItem food = menuManager.getFood(i);
+
+        if (food.getFoodId() > highestId)
+        {
+            highestId = food.getFoodId();
+        }
+    }
+
+    return highestId + 1;
+}
+
 bool RestaurantManager::updateFood(int id, const FoodItem& updatedFood)
 {
     if (menuManager.updateFood(id, updatedFood))
@@ -159,11 +176,10 @@ bool RestaurantManager::updateOrderStatus(int orderId, string newStatus)
         return false;
     }
 
-    if (newStatus != "Pending" &&
-        newStatus != "Preparing" &&
-        newStatus != "Completed")
+    // Use Order's shared status rule instead of maintaining a duplicate list here.
+    if (!Order::isAllowedStatus(newStatus))
     {
-        cout << "Invalid status! Use Pending, Preparing or Completed." << endl;
+        cout << "Invalid order status! Please select a status provided by FoodPoint." << endl;
         return false;
     }
 
