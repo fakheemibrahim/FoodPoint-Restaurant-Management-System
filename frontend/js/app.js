@@ -1,7 +1,4 @@
 // FoodPoint - Frontend and Backend API Integration
-// Step 14.1: Shared API connection
-// Step 14.2: Dashboard dynamic data
-// Step 14.3: Menu Management integration
 
 (function () {
     "use strict";
