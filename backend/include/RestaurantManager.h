@@ -21,6 +21,7 @@ public:
     bool addFood(const FoodItem& food);
     void displayMenu() const;
     int searchFood(int id) const;
+    int getNextFoodId() const;
     bool updateFood(int id, const FoodItem& updatedFood);
     bool deleteFood(int id);
     FoodItem getFood(int index) const;
