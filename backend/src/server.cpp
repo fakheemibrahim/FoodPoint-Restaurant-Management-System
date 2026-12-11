@@ -7,6 +7,7 @@
 #include <sstream>
 #include <iomanip>
 #include <cmath>
+#include <cctype>
 #include <stdexcept>
 
 using namespace std;
@@ -55,6 +56,46 @@ string jsonEscape(const string& value)
     }
 
     return result;
+}
+
+// Convert category names and aliases into one canonical key for frontend filters.
+string normalizeCategoryKey(const string& category)
+{
+    size_t first = category.find_first_not_of(" \t\r\n");
+    if (first == string::npos)
+    {
+        return "";
+    }
+
+    size_t last = category.find_last_not_of(" \t\r\n");
+    string value = category.substr(first, last - first + 1);
+
+    for (int i = 0; i < (int)value.length(); i++)
+    {
+        value[i] = (char)tolower((unsigned char)value[i]);
+    }
+
+    if (value == "burger" || value == "burgers") return "burger";
+    if (value == "pizza" || value == "pizzas") return "pizza";
+    if (value == "snack" || value == "snacks" || value == "sides") return "snacks";
+    if (value == "drink" || value == "drinks" || value == "beverages") return "drinks";
+
+    return value;
+}
+
+// Trim leading and trailing whitespace in backend-owned text input.
+string trimWhitespace(const string& value)
+{
+    const string whitespace = " \t\r\n";
+    size_t first = value.find_first_not_of(whitespace);
+
+    if (first == string::npos)
+    {
+        return "";
+    }
+
+    size_t last = value.find_last_not_of(whitespace);
+    return value.substr(first, last - first + 1);
 }
 
 // Add CORS headers for frontend communication
@@ -314,10 +355,11 @@ bool getJsonDouble(
 // Convert request JSON into an existing FoodItem object
 bool parseFoodItem(
     const string& body,
-    FoodItem& food
+    FoodItem& food,
+    bool allowMissingId = false
 )
 {
-    int id;
+    int id = 0;
     double price;
 
     string name;
@@ -325,7 +367,9 @@ bool parseFoodItem(
     string description = "";
     string image = "";
 
-    if (!getJsonInteger(body, "foodId", id))
+    // New menu items may omit foodId because C++ generates it.
+    // Updates still require the existing foodId.
+    if (!getJsonInteger(body, "foodId", id) && !allowMissingId)
     {
         return false;
     }
@@ -349,8 +393,13 @@ bool parseFoodItem(
     getJsonString(body, "description", description);
     getJsonString(body, "image", image);
 
-    if (name.find_first_not_of(" \t\r\n") == string::npos ||
-        category.find_first_not_of(" \t\r\n") == string::npos)
+    // C++ owns menu text normalization for both add and update requests.
+    name = trimWhitespace(name);
+    category = trimWhitespace(category);
+    description = trimWhitespace(description);
+    image = trimWhitespace(image);
+
+    if (name.empty() || category.empty())
     {
         return false;
     }
@@ -380,6 +429,8 @@ string foodToJson(const FoodItem& food)
          << jsonEscape(food.getFoodName()) << "\",";
     json << "\"category\":\""
          << jsonEscape(food.getCategory()) << "\",";
+    json << "\"categoryKey\":\""
+         << jsonEscape(normalizeCategoryKey(food.getCategory())) << "\",";
     json << "\"price\":" << food.getPrice() << ",";
     json << "\"description\":\""
          << jsonEscape(food.getDescription()) << "\",";
@@ -435,19 +486,46 @@ string orderToJson(const Order& order)
 bool parseOrderRequest(
     const string& body,
     RestaurantManager& restaurantManager,
-    Order& order
+    Order& order,
+    string& errorMessage,
+    bool allowPreviewCustomerName = false
 )
 {
+    errorMessage = "";
     string customerName;
 
     if (!getJsonString(body, "customerName", customerName))
     {
-        return false;
+        if (allowPreviewCustomerName)
+        {
+            customerName = "Billing Preview";
+        }
+        else
+        {
+            errorMessage = "Please enter the customer name.";
+            return false;
+        }
     }
 
-    if (customerName.find_first_not_of(" \t\r\n") == string::npos ||
-        customerName.find('|') != string::npos)
+    // C++ owns customer-name normalization and validation for every order request.
+    customerName = trimWhitespace(customerName);
+
+    if (customerName.empty())
     {
+        if (allowPreviewCustomerName)
+        {
+            customerName = "Billing Preview";
+        }
+        else
+        {
+            errorMessage = "Customer name is required. Please enter a name before placing the order.";
+            return false;
+        }
+    }
+
+    if (customerName.find('|') != string::npos)
+    {
+        errorMessage = "Customer name cannot contain the | character. Please remove it and try again.";
         return false;
     }
 
@@ -456,6 +534,7 @@ bool parseOrderRequest(
 
     if (itemsPosition == string::npos)
     {
+        errorMessage = "No food items were provided. Please select at least one menu item.";
         return false;
     }
 
@@ -463,6 +542,7 @@ bool parseOrderRequest(
 
     if (arrayStart == string::npos)
     {
+        errorMessage = "The selected food items could not be read. Please refresh the page and try again.";
         return false;
     }
 
@@ -491,6 +571,13 @@ bool parseOrderRequest(
 
         if (position >= body.length() || body[position] != '{')
         {
+            errorMessage = "The selected food item data is invalid. Please remove the item and select it again.";
+            return false;
+        }
+
+        if (itemCount >= 20)
+        {
+            errorMessage = "An order can contain a maximum of 20 different food items. Please remove an item and try again.";
             return false;
         }
 
@@ -498,17 +585,30 @@ bool parseOrderRequest(
 
         if (objectEnd == string::npos)
         {
+            errorMessage = "The selected food item data is incomplete. Please try selecting the items again.";
             return false;
         }
 
         string itemJson = body.substr(position, objectEnd - position + 1);
 
-        int foodId;
-        int quantity;
+        int foodId = 0;
+        int quantity = 0;
 
-        if (!getJsonInteger(itemJson, "foodId", foodId) ||
-            !getJsonInteger(itemJson, "quantity", quantity))
+        if (!getJsonInteger(itemJson, "foodId", foodId) || foodId <= 0)
         {
+            errorMessage = "A selected food item has an invalid ID. Please refresh the menu and select it again.";
+            return false;
+        }
+
+        if (!getJsonInteger(itemJson, "quantity", quantity))
+        {
+            errorMessage = "Please enter a valid whole-number quantity for each selected food item.";
+            return false;
+        }
+
+        if (quantity < 1 || quantity > 99)
+        {
+            errorMessage = "Food quantity must be between 1 and 99. Please correct the quantity and try again.";
             return false;
         }
 
@@ -516,6 +616,7 @@ bool parseOrderRequest(
 
         if (foodIndex == -1)
         {
+            errorMessage = "One of the selected food items is no longer available in the menu. Please refresh the menu and select available items.";
             return false;
         }
 
@@ -529,6 +630,7 @@ bool parseOrderRequest(
 
         if (!order.addOrderItem(orderItem))
         {
+            errorMessage = "The selected food item could not be added. Please check its quantity and try again.";
             return false;
         }
 
@@ -536,7 +638,19 @@ bool parseOrderRequest(
         position = objectEnd + 1;
     }
 
-    return arrayEnded && itemCount > 0 && itemCount <= 20;
+    if (!arrayEnded)
+    {
+        errorMessage = "The selected food items list is incomplete. Please refresh the page and try again.";
+        return false;
+    }
+
+    if (itemCount == 0)
+    {
+        errorMessage = "Your cart is empty. Please select at least one food item before placing the order.";
+        return false;
+    }
+
+    return true;
 }
 
 int main()
@@ -604,15 +718,25 @@ int main()
         {
             FoodItem food;
 
-            if (!parseFoodItem(req.body, food))
+            if (!parseFoodItem(req.body, food, true))
             {
                 sendJson(
                     res,
                     400,
-                    R"({"success":false,"message":"Invalid food data. Check foodId, foodName, category and price."})"
+                    R"({"success":false,"message":"Invalid food data. Check foodName, category and price."})"
                 );
                 return;
             }
+
+            // Food ID generation is handled by the C++ RestaurantManager.
+            food = FoodItem(
+                restaurantManager.getNextFoodId(),
+                food.getFoodName(),
+                food.getCategory(),
+                food.getPrice(),
+                food.getDescription(),
+                food.getImage()
+            );
 
             if (restaurantManager.addFood(food))
             {
@@ -752,6 +876,52 @@ int main()
     );
 
 
+    // POST: Calculate a live billing preview without saving an order or bill
+    server.Post(
+        "/api/billing/preview",
+        [&restaurantManager](
+            const httplib::Request& req,
+            httplib::Response& res)
+        {
+            Order previewOrder;
+            string validationMessage;
+
+            // Reuse the existing C++ validation and current menu prices.
+            if (!parseOrderRequest(
+                req.body,
+                restaurantManager,
+                previewOrder,
+                validationMessage,
+                true
+            ))
+            {
+                sendJson(
+                    res,
+                    400,
+                    string("{\"success\":false,\"message\":\"") + jsonEscape(validationMessage) + "\"}"
+                );
+                return;
+            }
+
+            // Reuse the same OOP billing class used for completed orders.
+            RestaurantBill restaurantBill(previewOrder.calculateSubtotal());
+            Billing& billReference = restaurantBill;
+            billReference.calculateBill();
+
+            ostringstream json;
+            json << fixed << setprecision(2);
+            json << "{\"success\":true,";
+            json << "\"subtotal\":" << billReference.getSubtotal() << ",";
+            json << "\"discount\":" << billReference.getDiscount() << ",";
+            json << "\"gst\":" << billReference.getGST() << ",";
+            json << "\"grandTotal\":" << billReference.getFinalTotal() << ",";
+            json << "\"order\":" << orderToJson(previewOrder);
+            json << "}";
+
+            sendJson(res, 200, json.str());
+        }
+    );
+
     // POST: Create a new order using current menu prices
     server.Post(
         "/api/orders",
@@ -760,13 +930,14 @@ int main()
             httplib::Response& res)
         {
             Order order;
+            string validationMessage;
 
-            if (!parseOrderRequest(req.body, restaurantManager, order))
+            if (!parseOrderRequest(req.body, restaurantManager, order, validationMessage))
             {
                 sendJson(
                     res,
                     400,
-                    R"({"success":false,"message":"Invalid order. Check customerName, food IDs, quantities and the 20-item limit."})"
+                    string("{\"success\":false,\"message\":\"") + jsonEscape(validationMessage) + "\"}"
                 );
                 return;
             }
@@ -791,7 +962,7 @@ int main()
         }
     );
 
-    // GET: Retrieve all orders
+    // GET: Retrieve all orders and order statistics calculated by C++
     server.Get(
         "/api/orders",
         [&restaurantManager](
@@ -800,9 +971,47 @@ int main()
         {
             ostringstream json;
             int total = restaurantManager.getTotalOrders();
+            int completedOrders = 0;
+            int pendingOrders = 0;
+            double completedSubtotal = 0;
 
+            // Business statistics are calculated in C++, not JavaScript.
+            for (int i = 0; i < total; i++)
+            {
+                Order order = restaurantManager.getOrder(i);
+
+                if (order.getOrderStatus() == "Completed")
+                {
+                    completedOrders++;
+                    completedSubtotal += order.calculateSubtotal();
+                }
+                else if (order.getOrderStatus() == "Pending")
+                {
+                    pendingOrders++;
+                }
+            }
+
+            string allowedStatuses[3];
+            int statusCount = Order::getAllowedStatuses(allowedStatuses, 3);
+
+            json << fixed << setprecision(2);
             json << "{\"success\":true,\"count\":" << total
-                 << ",\"orders\":[";
+                 << ",\"completedOrders\":" << completedOrders
+                 << ",\"pendingOrders\":" << pendingOrders
+                 << ",\"completedSubtotal\":" << completedSubtotal
+                 << ",\"allowedStatuses\":[";
+
+            for (int i = 0; i < statusCount; i++)
+            {
+                if (i > 0)
+                {
+                    json << ",";
+                }
+
+                json << "\"" << jsonEscape(allowedStatuses[i]) << "\"";
+            }
+
+            json << "],\"orders\":[";
 
             for (int i = 0; i < total; i++)
             {
