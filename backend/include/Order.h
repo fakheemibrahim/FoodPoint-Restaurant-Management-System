@@ -13,6 +13,7 @@ private:
     OrderItem orderItems[20];
     int totalItems;
     string orderStatus;
+    static const string ALLOWED_STATUSES[3];
 
 public:
     Order();
@@ -22,6 +23,8 @@ public:
     double calculateSubtotal() const;
     void displayOrder() const;
     bool updateOrderStatus(string status);
+    static bool isAllowedStatus(const string& status);
+    static int getAllowedStatuses(string statuses[], int maxCount);
 
     int getOrderId() const;
     string getCustomerName() const;
